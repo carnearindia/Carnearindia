@@ -1,0 +1,40 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Testing / Build
+/.next/
+/out/
+tsconfig.tsbuildinfo
+
+# Vercel
+.vercel
+
+# Firebase
+.firebase/
+
+# Environment variables
+.env*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# System and temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+test_chrome_pw.png
+*.pdf
+
+# Reverse Engineering / Scratch tools and archives
+/rea-main/
+/draven-website/
+/draven-website-v1-backup/
+/.agents/
+skills-lock.json

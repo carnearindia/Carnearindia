@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Everything Your Journey Needs | CARNEAR</title>
+  <meta name="description" content="From finding or selling a vehicle to renting, learning to drive and getting roadside help, discover the services CARNEAR brings together.">
+  <link rel="canonical" href="http://localhost:3000/services/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Services — Everything Your Journey Needs | CARNEAR">
+  <meta property="og:description" content="Explore CARNEAR's unified automotive services: Buy/Sell, Rentals, Driving School, and Emergency Assistance.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/closing/closing-poster.jpg">
+
+  <!-- Immediate Head Script: Anti-Flicker Theme Detection -->
+  <script>
+    (function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlTheme = urlParams.get('theme');
+      const savedTheme = urlTheme || localStorage.getItem('carnear-theme') || 
+        (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <!-- Typography: Inter Variable Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#0A0A0A" id="meta-theme-color">
+</head>
+<body>
+
+  <!-- =========================================================================
+       GLOBAL NAVIGATION
+       ========================================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="nav-container">
+      <a href="/" class="brand-link" aria-label="CARNEAR Home">
+        <img src="/assets/brand/carnear_logo_dark.svg" alt="CARNEAR" class="brand-logo logo-dark" width="136" height="42" loading="eager" fetchpriority="high">
+        <img src="/assets/brand/carnear_logo_light.svg" alt="CARNEAR" class="brand-logo logo-light" width="136" height="42" loading="eager" fetchpriority="high">
+      </a>
+
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="/" class="nav-link" data-nav="home">Home</a>
+        <a href="/about/" class="nav-link" data-nav="about">About</a>
+        
+        <div class="nav-item-dropdown" id="services-dropdown">
+          <div class="nav-item-split">
+            <a href="/services/" class="nav-link nav-link-split is-active" aria-current="page" data-nav="services">Services</a>
+            <button type="button" class="nav-dropdown-trigger" id="services-menu-trigger" aria-expanded="false" aria-haspopup="true" aria-label="Toggle Services submenu" title="Explore Services">
+              <svg class="dropdown-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 3.75L5 6.25L7.5 3.75" />
+              </svg>
+            </button>
+          </div>
+          <div class="nav-dropdown-panel" id="services-submenu" role="menu" aria-labelledby="services-menu-trigger">
+            <div class="nav-dropdown-inner">
+              <a href="/services/buy-sell/" class="nav-dropdown-link" role="menuitem" data-nav="buy-sell">
+                <span class="dropdown-link-title">Buy / Sell</span>
+                <span class="dropdown-link-arrow">→</span>
+              </a>
+              <a href="/services/rent-a-car/" class="nav-dropdown-link" role="menuitem" data-nav="rent-a-car">
+                <span class="dropdown-link-title">Rent a Car</span>
+                <span class="dropdown-link-arrow">→</span>
+              </a>
+              <a href="/services/learn-driving/" class="nav-dropdown-link" role="menuitem" data-nav="learn-driving">
+                <span class="dropdown-link-title">Learn Driving</span>
+                <span class="dropdown-link-arrow">→</span>
+              </a>
+              <a href="/services/get-assistance/" class="nav-dropdown-link" role="menuitem" data-nav="get-assistance">
+                <span class="dropdown-link-title">Get Assistance</span>
+                <span class="dropdown-link-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/contact/" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme" title="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="/contact/" class="btn btn-nav-cta">
+          <span>Get Started</span>
+        </a>
+
+        <button id="mobile-menu-toggle" class="mobile-toggle-btn" aria-label="Toggle Mobile Menu" aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="/" class="mobile-nav-link" data-nav="home">Home</a>
+        <a href="/about/" class="mobile-nav-link" data-nav="about">About</a>
+
+        <div class="mobile-dropdown-group">
+          <div class="mobile-split-row">
+            <a href="/services/" class="mobile-nav-link is-active" data-nav="services">Services</a>
+            <button type="button" class="mobile-submenu-toggle" id="mobile-services-toggle" aria-expanded="false" aria-label="Toggle Services Submenu">
+              <svg class="mobile-chevron" width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2.5 3.75L5 6.25L7.5 3.75" />
+              </svg>
+            </button>
+          </div>
+          <div class="mobile-submenu-list" id="mobile-services-list">
+            <a href="/services/buy-sell/" class="mobile-sub-link" data-nav="buy-sell">Buy / Sell</a>
+            <a href="/services/rent-a-car/" class="mobile-sub-link" data-nav="rent-a-car">Rent a Car</a>
+            <a href="/services/learn-driving/" class="mobile-sub-link" data-nav="learn-driving">Learn Driving</a>
+            <a href="/services/get-assistance/" class="mobile-sub-link" data-nav="get-assistance">Get Assistance</a>
+          </div>
+        </div>
+
+        <a href="/contact/" class="mobile-nav-link" data-nav="contact">Contact</a>
+      </nav>
+      <div class="mobile-drawer-cta">
+        <a href="/contact/" class="btn btn-accent btn-block">
+          <span>Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         SERVICES HERO
+         ========================================================================= -->
+    <section class="page-hero-section">
+      <div class="container">
+        <div class="page-hero-wrap">
+          <div class="page-breadcrumbs">
+            <a href="/">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Services</span>
+          </div>
+          <h1 class="page-hero-title">
+            Everything Your <br><span class="title-dimmed">Journey Needs.</span>
+          </h1>
+          <p class="page-hero-lead">
+            From finding or selling a vehicle to renting, learning to drive and getting roadside help, discover the services CARNEAR brings together.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         EDITORIAL SERVICES SHOWCASE
+         ========================================================================= -->
+    <section class="editorial-section">
+      <div class="container">
+        <div class="services-showcase-list">
+
+          <!-- SERVICE 01: BUY / SELL -->
+          <article class="service-showcase-row" id="showcase-buy-sell">
+            <div class="showcase-image-col">
+              <a href="/services/buy-sell/" class="showcase-image-box" aria-label="Explore Buy / Sell">
+                <img src="/assets/services/buy-sell.jpg" alt="CARNEAR Buy / Sell Service" loading="lazy">
+              </a>
+            </div>
+            <div class="showcase-text-col">
+              <span class="showcase-num">01 / TRANSACTION</span>
+              <h2 class="showcase-title">Buy / Sell</h2>
+              <p class="showcase-desc">
+                Vehicle selling and buying assistance, with coordinated inspections and a straightforward request process.
+              </p>
+              <a href="/services/buy-sell/" class="btn btn-accent">
+                <span>Explore Buy / Sell</span>
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- SERVICE 02: RENT A CAR -->
+          <article class="service-showcase-row is-reversed" id="showcase-rentals">
+            <div class="showcase-image-col">
+              <a href="/services/rent-a-car/" class="showcase-image-box" aria-label="Explore Rentals">
+                <img src="/assets/services/rentals.jpg" alt="CARNEAR Car Rentals Service" loading="lazy">
+              </a>
+            </div>
+            <div class="showcase-text-col">
+              <span class="showcase-num">02 / FLEET</span>
+              <h2 class="showcase-title">Rent a Car</h2>
+              <p class="showcase-desc">
+                Flexible rental options with self-drive and chauffeur-driven experiences.
+              </p>
+              <a href="/services/rent-a-car/" class="btn btn-accent">
+                <span>Explore Rentals</span>
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- SERVICE 03: LEARN DRIVING -->
+          <article class="service-showcase-row" id="showcase-driving-school">
+            <div class="showcase-image-col">
+              <a href="/services/learn-driving/" class="showcase-image-box" aria-label="Explore Driving School">
+                <img src="/assets/services/driving-school.jpg" alt="CARNEAR Driving School Service" loading="lazy">
+              </a>
+            </div>
+            <div class="showcase-text-col">
+              <span class="showcase-num">03 / EDUCATION</span>
+              <h2 class="showcase-title">Learn Driving</h2>
+              <p class="showcase-desc">
+                Structured driving lessons designed to help learners build practical driving skills.
+              </p>
+              <a href="/services/learn-driving/" class="btn btn-accent">
+                <span>Explore Driving School</span>
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- SERVICE 04: GET ASSISTANCE -->
+          <article class="service-showcase-row is-reversed" id="showcase-assistance">
+            <div class="showcase-image-col">
+              <a href="/services/get-assistance/" class="showcase-image-box" aria-label="Get Assistance">
+                <img src="/assets/services/assistance.jpg" alt="CARNEAR Roadside Assistance Service" loading="lazy">
+              </a>
+            </div>
+            <div class="showcase-text-col">
+              <span class="showcase-num">04 / SUPPORT</span>
+              <h2 class="showcase-title">Get Assistance</h2>
+              <p class="showcase-desc">
+                Request mechanic or towing assistance when your vehicle needs attention.
+              </p>
+              <a href="/services/get-assistance/" class="btn btn-accent">
+                <span>Get Assistance</span>
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         CLOSING STATEMENT
+         ========================================================================= -->
+    <section class="closing-statement-section" id="closing-statement">
+      <div class="closing-container">
+        <div class="closing-statement-wrap">
+          <h2 class="closing-headline">
+            <span class="closing-headline-line">YOUR JOURNEY.</span>
+            <span class="closing-headline-line closing-headline-dimmed">OUR DRIVE.</span>
+          </h2>
+          <div class="closing-action-row">
+            <p class="closing-support-copy">
+              Everything your automotive journey needs, brought together by CARNEAR.
+            </p>
+            <div class="closing-buttons-wrap">
+              <a href="/contact/" class="btn btn-accent closing-primary-cta">
+                <span>Talk to an Advisor</span>
+                <svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+              <a href="https://www.whatsapp.com/?lang=en" target="_blank" rel="noopener" class="closing-secondary-link">
+                <span>WhatsApp Concierge</span>
+                <span class="link-arrow">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Transition Layer -->
+    <div class="cinematic-visual-layer">
+      <div class="cinematic-visual-inner">
+        <img src="/assets/closing/closing-poster.jpg" alt="CARNEAR Closing Journey" class="cinematic-road-image" loading="lazy">
+        <div class="cinematic-visual-overlay"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       GLOBAL FOOTER
+       ========================================================================= -->
+  <footer class="site-footer" id="site-footer">
+    <div class="footer-brand-watermark" aria-hidden="true">
+      <img src="/assets/brand/carnear_logo_dark.svg" alt="" class="logo-dark" loading="lazy">
+      <img src="/assets/brand/carnear_logo_light.svg" alt="" class="logo-light" loading="lazy">
+    </div>
+
+    <div class="footer-container">
+      <div class="footer-main-grid">
+        <div class="footer-col-brand footer-anim">
+          <a href="/" class="footer-brand-link" aria-label="CARNEAR Home">
+            <img src="/assets/brand/carnear_logo_dark.svg" alt="CARNEAR" class="footer-logo logo-dark" width="140" height="46" loading="eager">
+            <img src="/assets/brand/carnear_logo_light.svg" alt="CARNEAR" class="footer-logo logo-light" width="140" height="46" loading="eager">
+          </a>
+          <p class="footer-brand-desc">
+            Your automotive needs, brought together through one dependable service platform.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-pill" aria-label="CARNEAR on Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-social-pill" aria-label="CARNEAR on LinkedIn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener" class="footer-social-pill" aria-label="CARNEAR on X">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+              </svg>
+              <span>X</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col-services footer-anim">
+          <span class="footer-col-label">Services</span>
+          <nav class="footer-nav-list" aria-label="Footer Services Navigation">
+            <a href="/services/buy-sell/" class="footer-nav-item">
+              <span>Buy / Sell</span>
+              <span class="nav-arrow">→</span>
+            </a>
+            <a href="/services/rent-a-car/" class="footer-nav-item">
+              <span>Rent a Car</span>
+              <span class="nav-arrow">→</span>
+            </a>
+            <a href="/services/learn-driving/" class="footer-nav-item">
+              <span>Learn Driving</span>
+              <span class="nav-arrow">→</span>
+            </a>
+            <a href="/services/get-assistance/" class="footer-nav-item">
+              <span>Get Assistance</span>
+              <span class="nav-arrow">→</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="footer-col-contact footer-anim">
+          <span class="footer-col-label">Contact</span>
+          <div class="footer-contact-items">
+            <div class="footer-contact-card">
+              <span class="contact-card-label">Direct Reach</span>
+              <a href="mailto:support@carnear.in" class="contact-card-val">
+                <span>support@carnear.in</span>
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+            </div>
+
+            <div class="footer-contact-card">
+              <span class="contact-card-label">Priority Support</span>
+              <a href="https://www.whatsapp.com/?lang=en" target="_blank" rel="noopener" class="contact-card-val whatsapp-link">
+                <span style="display:inline-flex; align-items:center;">
+                  <span class="live-dot" aria-label="Active"></span>
+                  WhatsApp Concierge
+                </span>
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <p class="footer-copy">© 2026 CARNEAR. All rights reserved.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <span class="footer-dot">•</span>
+          <a href="#">Terms and Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/assets/vendor/lenis.min.js"></script>
+  <script src="/assets/vendor/gsap.min.js"></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

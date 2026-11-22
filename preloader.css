@@ -1,0 +1,289 @@
+/* ==========================================================================
+   CARNEAR — SIGNATURE CINEMATIC PRELOADER STYLES
+   Art Direction: Pure CARNEAR Identity × Supersonic Laser Swoosh × GSAP 3
+   Restrictions: NO TEXT · NO SPINNERS · NO PROGRESS BARS · NO DUST / DOTS
+   ========================================================================== */
+
+:root {
+  --preloader-bg: #000000;
+  --preloader-aura-core: rgba(254, 1, 0, 0.22);
+  --preloader-aura-mid: rgba(254, 1, 0, 0.05);
+  --preloader-car-stroke: #FE0100;
+  --preloader-text-stroke: #FEFEFE;
+}
+
+[data-theme="dark"] {
+  --preloader-bg: #000000;
+  --preloader-aura-core: rgba(254, 1, 0, 0.22);
+  --preloader-aura-mid: rgba(254, 1, 0, 0.05);
+  --preloader-car-stroke: #FE0100;
+  --preloader-text-stroke: #FEFEFE;
+}
+
+[data-theme="light"] {
+  --preloader-bg: #FFFFFF;
+  --preloader-aura-core: rgba(254, 1, 0, 0.09);
+  --preloader-aura-mid: rgba(254, 1, 0, 0.02);
+  --preloader-car-stroke: #FE0100;
+  --preloader-text-stroke: #090909;
+}
+
+/* Master Preloader Overlay — Pure Pitch Black in Dark, Pure White in Light */
+#carnear-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100000;
+  background-color: var(--preloader-bg) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.5s ease;
+  will-change: opacity, transform;
+}
+
+[data-theme="dark"] #carnear-preloader {
+  background-color: #000000 !important;
+}
+
+[data-theme="light"] #carnear-preloader {
+  background-color: #FFFFFF !important;
+}
+
+/* Seamless Pure Central Aura (No dust, no dots) */
+.preloader-aura {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--preloader-aura-core) 0%,
+    var(--preloader-aura-mid) 35%,
+    transparent 65%
+  );
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* Center Logo Container */
+.preloader-logo-wrap {
+  position: relative;
+  z-index: 3;
+  width: min(84vw, 540px);
+  max-width: 540px;
+  aspect-ratio: 1146 / 353;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  overflow: visible;
+}
+
+/* Vector SVG Element */
+.preloader-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+  transform: translateZ(0);
+}
+
+/* Animated Stroke Layer — High Precision Aerodynamic Lines */
+.preloader-stroke-path {
+  fill: none !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7px;
+  vector-effect: non-scaling-stroke;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.stroke-car {
+  stroke: var(--preloader-car-stroke);
+}
+
+.stroke-text {
+  stroke: var(--preloader-text-stroke);
+}
+
+.stroke-accent {
+  stroke: #FE0100;
+}
+
+/* Solid Logo Layer (Exact Official Vector Geometry) */
+.preloader-solid-layer {
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* Specular Laser Sheen Inside Logo */
+.preloader-laser-sheen {
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  will-change: opacity;
+}
+
+[data-theme="dark"] .preloader-laser-sheen {
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .preloader-laser-sheen {
+  mix-blend-mode: color-burn;
+}
+
+/* ==========================================================================
+   CINEMATIC SWOOSH LASER BLADE & ANAMORPHIC FLARE
+   ========================================================================== */
+.preloader-laser-sweep {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 120px;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+  transform: translate3d(-180px, 0, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Angled Razor Laser Slit */
+.laser-vertical-blade {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: 3.5px;
+  transform: skewX(-22deg);
+  transform-origin: center center;
+  border-radius: 2px;
+}
+
+[data-theme="dark"] .laser-vertical-blade {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(254, 1, 0, 0.25) 12%,
+    rgba(254, 1, 0, 0.95) 32%,
+    #FFFFFF 50%,
+    rgba(254, 1, 0, 0.95) 68%,
+    rgba(254, 1, 0, 0.25) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(254, 1, 0, 1),
+              0 0 32px rgba(254, 1, 0, 0.7),
+              0 0 55px rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .laser-vertical-blade {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(254, 1, 0, 0.2) 15%,
+    #FE0100 50%,
+    rgba(254, 1, 0, 0.2) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(254, 1, 0, 0.8),
+              0 0 24px rgba(254, 1, 0, 0.45);
+}
+
+/* Roofline Intense Hotspot Core */
+.laser-hotspot-core {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+[data-theme="dark"] .laser-hotspot-core {
+  background: radial-gradient(ellipse at center, #FFFFFF 0%, #FE0100 55%, transparent 80%);
+  filter: drop-shadow(0 0 16px rgba(254, 1, 0, 1))
+          drop-shadow(0 0 32px rgba(255, 255, 255, 0.95));
+}
+
+[data-theme="light"] .laser-hotspot-core {
+  background: radial-gradient(ellipse at center, #FFFFFF 0%, #FE0100 65%, transparent 85%);
+  filter: drop-shadow(0 0 14px rgba(254, 1, 0, 0.9));
+}
+
+/* Horizontal Anamorphic Automotive Flare */
+.laser-horizontal-streak {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 2.8px;
+  border-radius: 2px;
+}
+
+[data-theme="dark"] .laser-horizontal-streak {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(254, 1, 0, 0.3) 15%,
+    rgba(254, 1, 0, 0.9) 35%,
+    #FFFFFF 50%,
+    rgba(254, 1, 0, 0.9) 65%,
+    rgba(254, 1, 0, 0.3) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px rgba(254, 1, 0, 0.95),
+              0 0 28px rgba(254, 1, 0, 0.5);
+}
+
+[data-theme="light"] .laser-horizontal-streak {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(254, 1, 0, 0.3) 20%,
+    #FE0100 50%,
+    rgba(254, 1, 0, 0.3) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(254, 1, 0, 0.7);
+}
+
+/* Exit Transition States */
+#carnear-preloader.is-exiting {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+#carnear-preloader.is-hidden {
+  display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .preloader-logo-wrap {
+    width: min(88vw, 360px);
+  }
+  .preloader-stroke-path {
+    stroke-width: 1.5px;
+  }
+  .laser-horizontal-streak {
+    width: 260px;
+  }
+}

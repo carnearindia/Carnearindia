@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARNEAR — Cinematic Preloader Test</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="preloader.css">
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="preloader.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-editorial);
+    }
+    .hero-mock {
+      text-align: center;
+      padding: 40px;
+    }
+    .hero-mock h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero-mock p {
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+    .test-controls {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100001;
+      display: flex;
+      gap: 12px;
+      background: rgba(0,0,0,0.7);
+      padding: 8px 16px;
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+    .test-btn {
+      padding: 8px 16px;
+      background: #E60000;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       SIGNATURE CINEMATIC PRELOADER
+       Pure Pitch Black / Pure White · High-Speed Stroke · Supersonic Laser Swoosh · GSAP
+       ========================================================================= -->
+  <div id="carnear-preloader" class="carnear-preloader" role="status" aria-label="Loading CARNEAR Experience">
+    <div class="preloader-aura" aria-hidden="true"></div>
+    
+    <div class="preloader-logo-wrap">
+      <!-- High-Intensity Laser Blade / Anamorphic Swoosh Flare -->
+      <div id="preloader-laser-sweep" class="preloader-laser-sweep" aria-hidden="true">
+        <div class="laser-vertical-blade"></div>
+        <div class="laser-hotspot-core"></div>
+        <div class="laser-horizontal-streak"></div>
+      </div>
+
+      <svg id="preloader-svg" class="preloader-svg" viewBox="0 0 1146 353" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="preloader-glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="laser-specular-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="35%" stop-color="rgba(254,1,0,0.6)" />
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" />
+            <stop offset="65%" stop-color="rgba(254,1,0,0.6)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+          <clipPath id="preloader-logo-clip"></clipPath>
+        </defs>
+        <!-- Animated Stroke Layer -->
+        <g id="preloader-stroke-layer" class="preloader-stroke-layer"></g>
+        <!-- Crisp Solid Logo Layer -->
+        <g id="preloader-solid-layer" class="preloader-solid-layer"></g>
+        <!-- Specular Surface Laser Sheen -->
+        <g id="preloader-laser-sheen" class="preloader-laser-sheen" clip-path="url(#preloader-logo-clip)" opacity="0">
+          <rect id="laser-sheen-rect" x="-450" y="-80" width="360" height="520" fill="url(#laser-specular-grad)" transform="skewX(-22)" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Mock Underlying Website Section -->
+  <main class="hero-mock">
+    <h1>Your Car. Your Journey. Our Responsibility.</h1>
+    <p>Your automotive needs, brought together through one dependable service platform.</p>
+  </main>
+
+  <div class="test-controls">
+    <button class="test-btn" onclick="localStorage.setItem('carnear-theme', 'dark'); location.reload();">Replay Dark</button>
+    <button class="test-btn" onclick="localStorage.setItem('carnear-theme', 'light'); location.reload();">Replay Light</button>
+  </div>
+
+</body>
+</html>
