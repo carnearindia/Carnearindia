@@ -3637,3 +3637,189 @@ html.lenis, html.lenis body { height: auto; }
     transform: translateX(5px);
   }
 }
+
+
+/* =========================================================================
+   FLOATING WHATSAPP WIDGET & BLURRED BACKDROP
+   ========================================================================= */
+.wa-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9985;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wa-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wa-widget-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.wa-menu {
+  width: min(340px, calc(100vw - 32px));
+  background: var(--bg-elevated, #121212);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wa-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.wa-menu-header {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.wa-menu-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #25d366;
+  margin-bottom: 4px;
+}
+
+.wa-menu-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary, #ffffff);
+  margin: 0;
+}
+
+.wa-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wa-option-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.wa-menu.is-open .wa-option-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wa-option-item:hover {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: rgba(37, 211, 102, 0.45);
+  transform: translateX(3px);
+}
+
+.wa-option-item.is-enquiry {
+  background: rgba(254, 1, 0, 0.08);
+  border-color: rgba(254, 1, 0, 0.28);
+}
+
+.wa-option-item.is-enquiry:hover {
+  background: rgba(254, 1, 0, 0.16);
+  border-color: rgba(254, 1, 0, 0.6);
+}
+
+.wa-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wa-option-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary, #ffffff);
+}
+
+.wa-option-sub {
+  font-size: 11.5px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.62));
+}
+
+.wa-option-arrow {
+  font-size: 14px;
+  color: var(--text-muted, rgba(255, 255, 255, 0.62));
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.wa-option-item:hover .wa-option-arrow {
+  transform: translate(2px, -2px);
+  color: var(--text-primary, #ffffff);
+}
+
+.wa-fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: #25d366;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.4);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.wa-fab:hover {
+  transform: scale(1.07);
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.55);
+}
+
+.wa-fab.is-open {
+  background: #1f1f1f;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .wa-widget-root {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .wa-fab {
+    width: 52px;
+    height: 52px;
+  }
+}

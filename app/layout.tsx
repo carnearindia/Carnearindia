@@ -4,6 +4,7 @@ import '@/styles/preloader.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
 import { Navbar } from '@/components/Navbar';
+import { WhatsAppWidget } from '@/components/WhatsAppWidget';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://carnear.in'),
@@ -108,6 +109,7 @@ export default function RootLayout({
           <SmoothScroll />
           <Navbar />
           {children}
+          <WhatsAppWidget />
         </ThemeProvider>
       </body>
     </html>
