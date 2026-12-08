@@ -4,7 +4,6 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Preloader } from '@/components/Preloader';
 import { HeroSlider } from '@/components/HeroSlider';
 import { AboutIntroSection } from '@/components/AboutIntroSection';
 import { ServicesChapters } from '@/components/ServicesChapters';
@@ -223,8 +222,6 @@ export default function HomePage() {
 
   return (
     <>
-      <Preloader />
-
       <main>
         {/* =========================================================================
              SECTION 01 — HERO (CINEMATIC INTERACTIVE 5-SLIDE EXPERIENCE)

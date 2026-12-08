@@ -72,7 +72,10 @@ export function WhatsAppWidget() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.dispatchEvent(new CustomEvent('carnear:preloader:trigger'));
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }, 100);
   };
 
   const buildWaUrl = (message: string) =>

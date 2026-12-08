@@ -3,6 +3,7 @@ import '@/styles/globals.css';
 import '@/styles/preloader.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
+import { Preloader } from '@/components/Preloader';
 import { Navbar } from '@/components/Navbar';
 import { WhatsAppWidget } from '@/components/WhatsAppWidget';
 
@@ -106,6 +107,7 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>
+          <Preloader />
           <SmoothScroll />
           <Navbar />
           {children}
