@@ -1689,30 +1689,30 @@ button {
 }
 
 .footer-social-links {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 12px 28px;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
 }
 
 .footer-social-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
+  padding: 4px 0;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--text-muted);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  transition: var(--transition-fast);
+  background: transparent;
+  border: none;
+  transition: color 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .footer-social-pill:hover {
   color: var(--text-primary);
-  border-color: var(--brand-accent);
-  background: var(--brand-accent-subtle);
+  background: transparent;
+  border: none;
   transform: translateY(-2px);
 }
 
@@ -3506,4 +3506,134 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 1025px) and (max-height: 760px) {
   .ab-hero-copy { padding-bottom: 14vh; }
   .ab-hero-lead { margin-top: 18px; }
+}
+
+
+/* =========================================================================
+   ENHANCED MOTION, MICRO-INTERACTIONS & PAGE TRANSITIONS
+   ========================================================================= */
+@keyframes kenBurnsDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subtlePulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(254, 1, 0, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 24px 2px rgba(254, 1, 0, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Ambient Ken Burns drift on active hero slides */
+  .hero-slide-item.is-active .hero-slide-image {
+    animation: kenBurnsDrift 18s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Shimmer sweep + tactile press on primary accent buttons */
+  .btn-accent {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.28s ease;
+  }
+
+  .btn-accent::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 75%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-accent:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(254, 1, 0, 0.55);
+  }
+
+  .btn-accent:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-accent:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Smooth hover lift on footer social links */
+  .footer-social-pill:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Contact cards & process steps hover micro-interaction */
+  .footer-contact-card,
+  .contact-direct-card,
+  .process-step-anim {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .footer-contact-card:hover,
+  .contact-direct-card:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Trust vehicle subtle hover zoom */
+  .trust-vehicle-image {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.6s ease;
+  }
+
+  .trust-visual-wrapper:hover .trust-vehicle-image {
+    transform: scale(1.03);
+  }
+
+  /* About intro service links smooth slide */
+  .ai-link a {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.25s ease;
+  }
+
+  .ai-link a:hover {
+    transform: translateX(6px);
+  }
+
+  /* Navbar links crisp transition */
+  .nav-link {
+    transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .nav-link:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Closing secondary link arrow slide */
+  .closing-secondary-link .link-arrow,
+  .ai-cta-arrow {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .closing-secondary-link:hover .link-arrow,
+  .ai-cta:hover .ai-cta-arrow {
+    transform: translateX(5px);
+  }
 }

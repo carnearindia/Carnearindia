@@ -123,8 +123,8 @@ export function AboutIntroSection() {
         <figure className="ai-figure">
           <div className="ai-frame">
             <img
-              src="/assets/closing/closing-poster.jpg"
-              alt="A grey sports car driving a winding road through a red-rock canyon at sunset"
+              src="/assets/closing/closing-poster-indian.jpg"
+              alt="A sleek Indian coupe-SUV driving a winding mountain ghat road at sunset"
               className="ai-img"
               loading="lazy"
               decoding="async"

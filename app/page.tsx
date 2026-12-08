@@ -172,7 +172,7 @@ export default function HomePage() {
         },
       });
 
-      // Closing Statement
+      // Closing Statement & Cinematic Visual Parallax
       gsap.from('.closing-statement-wrap', {
         y: 45,
         opacity: 0,
@@ -180,33 +180,26 @@ export default function HomePage() {
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.closing-statement-section',
-          start: 'top 80%',
+          start: 'top 82%',
           once: true,
         },
       });
 
-      // Parallax Image
-      gsap.fromTo('.cinematic-road-image', { yPercent: -8 }, {
-        yPercent: 8,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.cinematic-visual-layer',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      gsap.from('.cinematic-road-image', {
-        scale: 1.06,
-        duration: 1.4,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.cinematic-visual-layer',
-          start: 'top 85%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        '.cinematic-road-image',
+        { scale: 1.08, yPercent: -6 },
+        {
+          scale: 1.0,
+          yPercent: 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.cinematic-visual-layer',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
 
       // Footer Grid
       gsap.from('.footer-anim', {
@@ -308,7 +301,7 @@ export default function HomePage() {
             <div className="trust-editorial-layout trust-anim">
               <div className="trust-visual-wrapper">
                 <img
-                  src="/assets/vehicles/car-model.png"
+                  src="/assets/vehicles/indian-car-model.jpg"
                   alt="CARNEAR Engineered Mobility"
                   className="trust-vehicle-image"
                   loading="eager"

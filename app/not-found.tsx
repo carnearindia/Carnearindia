@@ -28,9 +28,9 @@ export default function NotFound() {
           <div className="footer-bottom-row" style={{ borderTop: 'none', paddingTop: 0 }}>
             <p className="footer-copy">© 2026 CARNEAR. All rights reserved.</p>
             <div className="footer-legal-links">
-              <a href="#">Privacy Policy</a>
+              <Link href="/privacy-policy">Privacy Policy</Link>
               <span className="footer-dot">•</span>
-              <a href="#">Terms and Conditions</a>
+              <Link href="/terms-and-conditions">Terms and Conditions</Link>
             </div>
           </div>
         </div>

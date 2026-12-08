@@ -316,8 +316,8 @@ export default function AboutPage() {
               <div className="ab-story-frame">
                 <img
                   className="ab-story-img"
-                  src="/assets/vehicles/car-model.png"
-                  alt="A black sports coupe photographed in a dark studio"
+                  src="/assets/vehicles/indian-car-model.jpg"
+                  alt="A black Indian SUV photographed in a dark studio"
                   loading="lazy"
                   decoding="async"
                 />
@@ -403,8 +403,8 @@ export default function AboutPage() {
           <div className="ab-close-media">
             <img
               className="ab-close-img"
-              src="/assets/closing/closing-poster.jpg"
-              alt="A grey sports car driving a winding road through a red-rock canyon at sunset"
+              src="/assets/closing/closing-poster-indian.jpg"
+              alt="A sleek Indian coupe-SUV driving a winding mountain ghat road at sunset"
               loading="lazy"
               decoding="async"
             />

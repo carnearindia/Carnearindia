@@ -54,7 +54,7 @@ const SLIDES: SlideData[] = [
     secondaryCtaLink: '/contact?category=Buy+%2F+Sell',
     isExternalSecondary: false,
     mediaType: 'image',
-    mediaSrc: '/assets/services/buy-sell.jpg',
+    mediaSrc: '/assets/services/buy-sell-indian.jpg',
     altText: 'CARNEAR Precision Vehicle Inspection',
     badge: 'CERTIFIED MULTI-POINT EVALUATION',
   },
@@ -71,7 +71,7 @@ const SLIDES: SlideData[] = [
     secondaryCtaLink: '/services/rent-a-car',
     isExternalSecondary: false,
     mediaType: 'image',
-    mediaSrc: '/assets/services/rentals.jpg',
+    mediaSrc: '/assets/services/rentals-indian.jpg',
     altText: 'CARNEAR Luxury Fleet on Open Highway',
     badge: '3 TAILORED FLEET CONFIGURATIONS',
   },
@@ -88,7 +88,7 @@ const SLIDES: SlideData[] = [
     secondaryCtaLink: '/services/learn-driving',
     isExternalSecondary: false,
     mediaType: 'image',
-    mediaSrc: '/assets/services/driving-school.jpg',
+    mediaSrc: '/assets/services/driving-school-indian.jpg',
     altText: 'CARNEAR Driving Academy In-Cabin Perspective',
     badge: '10 DAYS · ₹3,500 ALL-INCLUSIVE',
   },
@@ -105,7 +105,7 @@ const SLIDES: SlideData[] = [
     secondaryCtaLink: 'https://www.whatsapp.com/?lang=en',
     isExternalSecondary: true,
     mediaType: 'image',
-    mediaSrc: '/assets/services/assistance.jpg',
+    mediaSrc: '/assets/services/assistance-indian.jpg',
     altText: 'CARNEAR Certified Roadside Mechanic Response',
     badge: 'LIVE ON-DEMAND DISPATCH',
   },
@@ -214,11 +214,9 @@ export function HeroSlider() {
       const outMedia = outgoingSlide.querySelector('.hero-slide-media-inner');
       const inMedia = incomingSlide.querySelector('.hero-slide-media-inner');
 
-      const inEyebrow = incomingSlide.querySelector('.slide-eyebrow');
       const inTitle = incomingSlide.querySelectorAll('.hero-title-line');
       const inDesc = incomingSlide.querySelector('.hero-subtext');
       const inActions = incomingSlide.querySelector('.hero-actions');
-      const inBadge = incomingSlide.querySelector('.slide-badge-pill');
 
       // Outgoing animation
       if (outContent) {
@@ -279,24 +277,6 @@ export function HeroSlider() {
           { opacity: 0 },
           { opacity: 1, duration: 0.15 },
           0.2
-        );
-      }
-
-      if (inBadge) {
-        tl.fromTo(
-          inBadge,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
-          0.22
-        );
-      }
-
-      if (inEyebrow) {
-        tl.fromTo(
-          inEyebrow,
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' },
-          0.24
         );
       }
 
@@ -546,17 +526,6 @@ export function HeroSlider() {
               {/* Slide Text Content Container */}
               <div className="hero-container">
                 <div className="hero-content hero-slide-content">
-                  {/* Category Eyebrow & Optional Badge */}
-                  <div className="slide-meta-row">
-                    <span className="slide-eyebrow">
-                      <span className="eyebrow-accent-dot"></span>
-                      {slide.categoryNumber} // {slide.category}
-                    </span>
-                    {slide.badge && (
-                      <span className="slide-badge-pill">{slide.badge}</span>
-                    )}
-                  </div>
-
                   {/* Editorial Headline */}
                   <h1 className="hero-title" id={index === 0 ? 'hero-title' : undefined}>
                     <span className="hero-title-line">{slide.titleLine1}</span>
@@ -589,21 +558,6 @@ export function HeroSlider() {
                         <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" />
                       </svg>
                     </Link>
-
-                    {slide.isExternalSecondary ? (
-                      <a
-                        href={slide.secondaryCtaLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hero-text-link"
-                      >
-                        <span>{slide.secondaryCtaText}</span>
-                      </a>
-                    ) : (
-                      <Link href={slide.secondaryCtaLink} className="hero-text-link">
-                        <span>{slide.secondaryCtaText}</span>
-                      </Link>
-                    )}
                   </div>
                 </div>
               </div>
